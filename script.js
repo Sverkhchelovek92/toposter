@@ -9,6 +9,8 @@ const backgroundInput = document.getElementById('backgroundInput')
 const titleInput = document.getElementById('titleInput')
 const topsterTitle = document.getElementById('topsterTitle')
 
+const saveButton = document.getElementById('saveButton')
+
 const settings = {
   columns: 5,
   posterSize: 180,
