@@ -6,6 +6,9 @@ const columnsInput = document.getElementById('columnsInput')
 const gapInput = document.getElementById('gapInput')
 const backgroundInput = document.getElementById('backgroundInput')
 
+const titleInput = document.getElementById('titleInput')
+const topsterTitle = document.getElementById('topsterTitle')
+
 const settings = {
   columns: 5,
   posterSize: 180,
@@ -226,3 +229,9 @@ function updateGrid() {
 
   document.body.style.background = settings.background
 }
+
+// Title
+
+titleInput.addEventListener('input', () => {
+  topsterTitle.textContent = titleInput.value
+})
