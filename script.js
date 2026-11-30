@@ -311,3 +311,14 @@ function saveAsPng() {
     image.src = posterData.url
   })
 }
+
+function downloadCanvas(canvas) {
+  const link = document.createElement('a')
+
+  const title = titleInput.value.trim() || 'topster'
+
+  link.download = `${title}.png`
+  link.href = canvas.toDataURL('image/png')
+
+  link.click()
+}
