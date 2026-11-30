@@ -237,3 +237,77 @@ function updateGrid() {
 titleInput.addEventListener('input', () => {
   topsterTitle.textContent = titleInput.value
 })
+
+// Save Pic
+
+saveButton.addEventListener('click', () => {
+  saveAsPng()
+})
+
+function saveAsPng() {
+  if (posters.length === 0) {
+    return
+  }
+
+  const posterWidth = 180
+  const posterHeight = 270
+  const titleHeight = titleInput.value.trim() ? 70 : 0
+  const padding = 20
+
+  const rows = Math.ceil(posters.length / settings.columns)
+
+  const canvasWidth =
+    padding * 2 +
+    settings.columns * posterWidth +
+    (settings.columns - 1) * settings.gap
+
+  const canvasHeight =
+    padding * 2 + titleHeight + rows * posterHeight + (rows - 1) * settings.gap
+
+  const canvas = document.createElement('canvas')
+
+  canvas.width = canvasWidth
+  canvas.height = canvasHeight
+
+  const context = canvas.getContext('2d')
+
+  // Bg
+  context.fillStyle = settings.background
+  context.fillRect(0, 0, canvasWidth, canvasHeight)
+
+  // Title
+  if (titleInput.value.trim()) {
+    context.fillStyle = '#ffffff'
+    context.font = 'bold 32px Arial'
+    context.textAlign = 'center'
+    context.textBaseline = 'middle'
+
+    context.fillText(
+      titleInput.value.trim(),
+      canvasWidth / 2,
+      padding + titleHeight / 2,
+    )
+  }
+
+  // Posters
+  posters.forEach((posterData, index) => {
+    const image = new Image()
+
+    image.onload = () => {
+      const column = index % settings.columns
+      const row = Math.floor(index / settings.columns)
+
+      const x = padding + column * (posterWidth + settings.gap)
+
+      const y = padding + titleHeight + row * (posterHeight + settings.gap)
+
+      context.drawImage(image, x, y, posterWidth, posterHeight)
+
+      if (index === posters.length - 1) {
+        downloadCanvas(canvas)
+      }
+    }
+
+    image.src = posterData.url
+  })
+}
